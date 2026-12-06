@@ -35,13 +35,19 @@ jobs:
       - name: Validate plugin header and readme.txt
         run: |
           php -r '
-          $slug = basename(getcwd());
-          $main = $slug . ".php";
-          if (!is_file($main)) { fwrite(STDERR, "Missing main file: $main\n"); exit(1); }
+          $mains = [];
+          foreach (glob("*.php") as $f) {
+              if (stripos(substr((string) file_get_contents($f), 0, 8192), "Plugin Name:") !== false) { $mains[] = $f; }
+          }
+          if (count($mains) !== 1) { fwrite(STDERR, "Expected exactly one main plugin file, found " . count($mains) . "\n"); exit(1); }
+          $main = $mains[0];
+          $slug = basename($main, ".php");
           $head = substr((string) file_get_contents($main), 0, 8192);
           foreach (["Plugin Name:", "Version:", "Requires PHP:", "License:"] as $req) {
               if (stripos($head, $req) === false) { fwrite(STDERR, "Missing header $req in $main\n"); exit(1); }
           }
+          preg_match("/Text Domain:\s*([^\r\n]+)/i", $head, $mt);
+          if (trim($mt[1] ?? "") !== $slug) { fwrite(STDERR, "Text Domain must equal $slug\n"); exit(1); }
           preg_match("/Version:\s*([^\r\n]+)/i", $head, $mv);
           $ver = trim($mv[1] ?? "");
           if (!is_file("readme.txt")) { fwrite(STDERR, "Missing readme.txt\n"); exit(1); }

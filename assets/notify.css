@@ -1,0 +1,73 @@
+.juslintek-notify-prompt,
+.juslintek-notify-toast {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 99999;
+    max-width: 320px;
+    padding: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    background: #1a1e2e;
+    color: #ffffff;
+    font-size: 14px;
+    line-height: 1.45;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.juslintek-notify-prompt__text,
+.juslintek-notify-toast__body {
+    margin: 0 0 12px;
+}
+
+.juslintek-notify-prompt__actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.juslintek-notify-prompt__allow {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #22c55e;
+    color: #0f172a;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.juslintek-notify-prompt__dismiss,
+.juslintek-notify-toast__close {
+    border: 0;
+    background: transparent;
+    color: #cbd5e1;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.juslintek-notify-toast__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.juslintek-notify-toast__title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.juslintek-notify-toast__close {
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 4px;
+}
+
+.juslintek-notify-toast__link {
+    display: inline-block;
+    color: #4ade80;
+    font-weight: 600;
+    text-decoration: underline;
+}
